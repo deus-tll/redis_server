@@ -1,0 +1,50 @@
+// Using proto3 syntax
+syntax = "proto3";
+
+// Package name to avoid naming conflicts in generated code
+package redis_rdb;
+
+// Message to represent a string value
+message StringValue 
+{
+    string value = 1;
+}
+
+// Message to represent a list
+message ListValue
+{
+    repeated string elements = 1; // 'repeated' means a list/array
+}
+
+// Message to represent a hash (map)
+message HashValue
+{
+    map<string, string> fields = 1; // 'map' represents a hash table
+}
+
+// Message for a generic Redis value (uses oneof for different types)
+message RedisValue
+{
+    // expiry_unix_timestamp is 0 if no expiry, otherwise seconds since epoch
+    uint64 expiry_unix_timestamp = 1;
+
+    oneof data_type
+    {
+        StringValue string_value = 2;
+        ListValue list_value = 3;
+        HashValue hash_value = 4;
+    }
+}
+
+// Message for a single key-value pair in the database
+message KeyValuePair
+{
+    string key = 1;
+    RedisValue value = 2;
+}
+
+// Message for the entire database store
+message RedisDatabaseStore
+{
+    repeated KeyValuePair entries = 1;
+}

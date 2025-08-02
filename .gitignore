@@ -1,0 +1,7 @@
+.vscode
+.idea
+build/
+docs/
+gen_proto/
+redis_dump.rdb
+redis_server
