@@ -496,4 +496,4 @@ These commands operate on Redis Hash values, which store a mapping between strin
 <a id="license"></a>
 # 📜 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE.md).
